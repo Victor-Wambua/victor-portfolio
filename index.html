@@ -726,9 +726,10 @@
             <p class="eyebrow">Open source</p>
             <h3 class="section__title" id="oss-title">Public builds on GitHub</h3>
             <p class="section__intro">
-              Twenty working builds with tests, screenshots and a written case study. Most of my
-              day-to-day code is private, so these are built in the open. They use made-up data and
-              simulated payments, and each README says what has not been verified.
+              Twenty-one working builds with tests, screenshots and, for most, a written case study.
+              Most of my day-to-day code is private, so these are built in the open. They use made-up
+              data, and payments go through a simulated Daraja or Safaricom&#x27;s sandbox, never a live
+              till. Each README says what has not been verified.
             </p>
           </div>
         </section>
@@ -742,7 +743,7 @@
           <ul class="card-grid">
 
             <li class="sv-card project">
-              <p class="sv-card__meta">Open source · Runs locally</p>
+              <p class="sv-card__meta">Open source · Live demo online</p>
               <h4 class="sv-card__title">daraja-php</h4>
               <p class="sv-card__text">A strictly typed PHP client for Safaricom&#x27;s M-Pesa Daraja API, with a mock Daraja server so payment flows can be built and tested without sandbox credentials.</p>
               <dl class="project__facts">
@@ -750,11 +751,11 @@
                 <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">PHP</li><li class="sv-tag sv-tag--code">PHPUnit</li><li class="sv-tag sv-tag--code">PHPStan</li><li class="sv-tag sv-tag--code">M-Pesa</li></ul></dd></div>
                 <div><dt>Status</dt><dd>279 automated tests pass, including a full STK Push flow against the mock server. Not yet run against live Daraja.</dd></div>
               </dl>
-              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/daraja-php" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/daraja-php/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://victor-wambua.github.io/daraja-php/" target="_blank" rel="noopener">Live playground<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/daraja-php" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/daraja-php/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
             </li>
 
             <li class="sv-card project">
-              <p class="sv-card__meta">Open source · Runs locally</p>
+              <p class="sv-card__meta">Open source · Live demo online</p>
               <h4 class="sv-card__title">Chama Ledger</h4>
               <p class="sv-card__text">Books for chamas (Kenyan savings groups): a double-entry ledger, loans with flat and reducing-balance schedules, merry-go-round rotation and M-Pesa statement import.</p>
               <dl class="project__facts">
@@ -762,7 +763,7 @@
                 <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">Laravel</li><li class="sv-tag sv-tag--code">PHP</li><li class="sv-tag sv-tag--code">SQLite</li><li class="sv-tag sv-tag--code">Pest</li></ul></dd></div>
                 <div><dt>Status</dt><dd>173 tests pass. The ledger cannot be edited after posting and always balances, enforced by database triggers. Demo data only, with no live M-Pesa connection.</dd></div>
               </dl>
-              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/chama-ledger" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/chama-ledger/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://victor-wambua.github.io/chama-ledger/" target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/chama-ledger" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/chama-ledger/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
             </li>
 
             <li class="sv-card project">
@@ -790,7 +791,7 @@
             </li>
 
             <li class="sv-card project">
-              <p class="sv-card__meta">Open source · Runs locally</p>
+              <p class="sv-card__meta">Open source · Live demo online</p>
               <h4 class="sv-card__title">Duka Admin</h4>
               <p class="sv-card__text">A back-office for a small shop: orders, an append-only stock ledger, M-Pesa payment matching and an end-of-day close, with roles enforced on the server.</p>
               <dl class="project__facts">
@@ -798,11 +799,23 @@
                 <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">TypeScript</li><li class="sv-tag sv-tag--code">Hono</li><li class="sv-tag sv-tag--code">React</li><li class="sv-tag sv-tag--code">SQLite</li></ul></dd></div>
                 <div><dt>Status</dt><dd>197 automated tests pass. Demo data only, with no live payments integration.</dd></div>
               </dl>
-              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/duka-admin" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/duka-admin/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://victor-wambua.github.io/duka-admin/" target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/duka-admin" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/duka-admin/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
             </li>
 
             <li class="sv-card project">
-              <p class="sv-card__meta">Open source · Runs locally</p>
+              <p class="sv-card__meta">Open source · Live demo online</p>
+              <h4 class="sv-card__title">M-Pesa Gateway</h4>
+              <p class="sv-card__text">A payments gateway for M-Pesa STK Push that treats callbacks as untrusted: payments are idempotent, a success is only final once Safaricom&#x27;s own status query agrees, and a double-entry journal must always balance. A live inspector shows every request, callback and state change.</p>
+              <dl class="project__facts">
+                <div><dt>Problem</dt><dd>M-Pesa callbacks arrive twice, late or never, so a shop that trusts them credits the wrong order or loses a payment.</dd></div>
+                <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">TypeScript</li><li class="sv-tag sv-tag--code">Cloudflare Workers</li><li class="sv-tag sv-tag--code">D1</li><li class="sv-tag sv-tag--code">Hono</li></ul></dd></div>
+                <div><dt>Status</dt><dd>142 tests pass, covering eight mock Daraja scenarios including duplicate and late callbacks. Also exercised against Safaricom&#x27;s sandbox: a real prompt reached a phone and the cancelled and no-response results were handled, but no payment has been completed with a PIN. Sandbox only, no production mode.</dd></div>
+              </dl>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://mpesa-gateway.victorwambua004.workers.dev/" target="_blank" rel="noopener">Live inspector<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/mpesa-gateway" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/mpesa-gateway/blob/main/docs/DECISIONS.md" target="_blank" rel="noopener">Design decisions<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+
+            <li class="sv-card project">
+              <p class="sv-card__meta">Open source · Live demo online</p>
               <h4 class="sv-card__title">Tiketi</h4>
               <p class="sv-card__text">Seat booking and ticketing that cannot double-book a seat, with signed QR tickets and a gate scanner that verifies offline.</p>
               <dl class="project__facts">
@@ -810,7 +823,7 @@
                 <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">TypeScript</li><li class="sv-tag sv-tag--code">Hono</li><li class="sv-tag sv-tag--code">SQLite</li><li class="sv-tag sv-tag--code">Ed25519</li></ul></dd></div>
                 <div><dt>Status</dt><dd>90 tests pass, including 200 simultaneous holds on one seat that produce exactly one winner. Payments are mocked.</dd></div>
               </dl>
-              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/tiketi" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/tiketi/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://victor-wambua.github.io/tiketi/" target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/tiketi" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/tiketi/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
             </li>
 
           </ul>
@@ -825,7 +838,7 @@
           <ul class="card-grid">
 
             <li class="sv-card project">
-              <p class="sv-card__meta">Open source · Runs locally</p>
+              <p class="sv-card__meta">Open source · Live demo online</p>
               <h4 class="sv-card__title">ClinicQueue</h4>
               <p class="sv-card__text">Queue and appointment management for small clinics, with priority-aware tickets, a waiting-room board that shows ticket numbers only, and wait estimates from recent service times.</p>
               <dl class="project__facts">
@@ -833,11 +846,11 @@
                 <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">Django</li><li class="sv-tag sv-tag--code">HTMX</li><li class="sv-tag sv-tag--code">Python</li><li class="sv-tag sv-tag--code">SQLite</li></ul></dd></div>
                 <div><dt>Status</dt><dd>254 tests pass with 95% coverage. Wait estimates are validated on simulated data only, and the SMS adapter has not been run live.</dd></div>
               </dl>
-              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/clinic-queue" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/clinic-queue/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://victor-wambua.github.io/clinic-queue/" target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/clinic-queue" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/clinic-queue/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
             </li>
 
             <li class="sv-card project">
-              <p class="sv-card__meta">Open source · Runs locally</p>
+              <p class="sv-card__meta">Open source · Live demo online</p>
               <h4 class="sv-card__title">Maktaba</h4>
               <p class="sv-card__text">A lightweight library system for schools and community libraries, with a scanner-first circulation desk and fines that follow the school calendar.</p>
               <dl class="project__facts">
@@ -845,7 +858,7 @@
                 <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">TypeScript</li><li class="sv-tag sv-tag--code">Fastify</li><li class="sv-tag sv-tag--code">SQLite</li><li class="sv-tag sv-tag--code">htmx</li></ul></dd></div>
                 <div><dt>Status</dt><dd>252 tests pass. Tested with simulated scanner input, not a physical scanner.</dd></div>
               </dl>
-              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/maktaba" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/maktaba/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://victor-wambua.github.io/maktaba/" target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/maktaba" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/maktaba/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
             </li>
 
             <li class="sv-card project">
@@ -861,7 +874,7 @@
             </li>
 
             <li class="sv-card project">
-              <p class="sv-card__meta">Open source · Runs locally</p>
+              <p class="sv-card__meta">Open source · Live demo online</p>
               <h4 class="sv-card__title">Fundi Finder</h4>
               <p class="sv-card__text">A marketplace to find and book local artisans, where a review needs a completion code from a real job and the ranking resists fake reviews.</p>
               <dl class="project__facts">
@@ -869,11 +882,11 @@
                 <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">Flask</li><li class="sv-tag sv-tag--code">Python</li><li class="sv-tag sv-tag--code">SQLAlchemy</li><li class="sv-tag sv-tag--code">SQLite</li></ul></dd></div>
                 <div><dt>Status</dt><dd>313 tests pass with 88% coverage. No payments, synthetic data, and not field-tested.</dd></div>
               </dl>
-              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/fundi-finder" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/fundi-finder/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://victor-wambua.github.io/fundi-finder/" target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/fundi-finder" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/fundi-finder/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
             </li>
 
             <li class="sv-card project">
-              <p class="sv-card__meta">Open source · Runs locally</p>
+              <p class="sv-card__meta">Open source · Live demo online</p>
               <h4 class="sv-card__title">Mama Mboga</h4>
               <p class="sv-card__text">Daily-price ordering for neighbourhood greengrocers, with a parser that turns pasted WhatsApp orders into draft orders, a market shopping list and a credit ledger.</p>
               <dl class="project__facts">
@@ -881,11 +894,11 @@
                 <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">PHP 8</li><li class="sv-tag sv-tag--code">SQLite</li><li class="sv-tag sv-tag--code">PHPUnit</li><li class="sv-tag sv-tag--code">PWA</li></ul></dd></div>
                 <div><dt>Status</dt><dd>441 tests pass. Built without a framework. WhatsApp is a link, not an API, and payments are recorded by hand.</dd></div>
               </dl>
-              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/mama-mboga" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/mama-mboga/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://victor-wambua.github.io/mama-mboga/" target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/mama-mboga" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/mama-mboga/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
             </li>
 
             <li class="sv-card project">
-              <p class="sv-card__meta">Open source · Runs locally</p>
+              <p class="sv-card__meta">Open source · Live demo online</p>
               <h4 class="sv-card__title">Jibu</h4>
               <p class="sv-card__text">A bilingual English and Swahili FAQ engine that answers only from an approved knowledge base and hands over to staff when it is not sure.</p>
               <dl class="project__facts">
@@ -893,11 +906,11 @@
                 <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">Python</li><li class="sv-tag sv-tag--code">FastAPI</li><li class="sv-tag sv-tag--code">BM25</li><li class="sv-tag sv-tag--code">WhatsApp</li></ul></dd></div>
                 <div><dt>Status</dt><dd>184 tests pass. On a 226-question test set it answers 70.5% of in-scope questions correctly and 6.3% wrongly, and hands the rest to staff. The WhatsApp adapter has not been run live.</dd></div>
               </dl>
-              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/jibu" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/jibu/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://victor-wambua.github.io/jibu/" target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/jibu" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/jibu/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
             </li>
 
             <li class="sv-card project">
-              <p class="sv-card__meta">Open source · Runs locally</p>
+              <p class="sv-card__meta">Open source · Live demo online</p>
               <h4 class="sv-card__title">Kikao</h4>
               <p class="sv-card__text">A realtime team chat for unreliable connections: offline-first, exactly-once delivery, with a built-in bad-network simulator.</p>
               <dl class="project__facts">
@@ -905,7 +918,7 @@
                 <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">TypeScript</li><li class="sv-tag sv-tag--code">WebSocket</li><li class="sv-tag sv-tag--code">Preact</li><li class="sv-tag sv-tag--code">SQLite</li></ul></dd></div>
                 <div><dt>Status</dt><dd>161 tests pass, including real WebSocket clients that drop and reconnect. Minimal sign-in, no encryption, text only.</dd></div>
               </dl>
-              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/kikao" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/kikao/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://victor-wambua.github.io/kikao/" target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/kikao" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/kikao/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
             </li>
 
             <li class="sv-card project">
@@ -932,7 +945,7 @@
           <ul class="card-grid">
 
             <li class="sv-card project">
-              <p class="sv-card__meta">Open source · Runs locally</p>
+              <p class="sv-card__meta">Open source · Live demo online</p>
               <h4 class="sv-card__title">Authkit</h4>
               <p class="sv-card__text">A small self-hostable authentication service: Argon2id hashing, rotating refresh tokens that detect reuse, TOTP two-factor and an audit log.</p>
               <dl class="project__facts">
@@ -940,7 +953,7 @@
                 <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">Python</li><li class="sv-tag sv-tag--code">FastAPI</li><li class="sv-tag sv-tag--code">SQLAlchemy</li><li class="sv-tag sv-tag--code">Argon2</li></ul></dd></div>
                 <div><dt>Status</dt><dd>264 tests pass with 96% coverage, and there is a written threat model. Single node, and the demo screens are checked by hand.</dd></div>
               </dl>
-              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/authkit" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/authkit/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://victor-wambua.github.io/authkit/" target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/authkit" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/authkit/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
             </li>
 
             <li class="sv-card project">
