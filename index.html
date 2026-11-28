@@ -596,6 +596,42 @@
               </dl>
             </li>
 
+            <li class="sv-card project">
+              <p class="sv-card__meta">Independent product · Open source · Live demo online</p>
+              <h4 class="sv-card__title">M-Pesa Gateway</h4>
+              <p class="sv-card__text">A payments gateway for M-Pesa STK Push that treats callbacks as untrusted: payments are idempotent, a success is only final once Safaricom&#x27;s own status query agrees, and a double-entry journal must always balance. A live inspector shows every request, callback and state change.</p>
+
+              <ul class="shots">
+                <li>
+                  <figure>
+                    <a class="sv-media sv-media--16x10" href="assets/images/projects/mpesa-gateway-success.webp" target="_blank" rel="noopener">
+                      <img src="assets/images/projects/mpesa-gateway-success.webp" alt="Payment inspector showing a succeeded test payment, the request, callback and status query steps, and the phone number masked." width="1280" height="800" loading="lazy" />
+                      <span class="visually-hidden">(opens full size in a new tab)</span>
+                    </a>
+                    <figcaption class="sv-caption">A succeeded payment: the state it moved through, with the phone number masked.</figcaption>
+                  </figure>
+                </li>
+                <li>
+                  <figure>
+                    <a class="sv-media sv-media--16x10" href="assets/images/projects/mpesa-gateway-late-success.webp" target="_blank" rel="noopener">
+                      <img src="assets/images/projects/mpesa-gateway-late-success.webp" alt="Timeline of a payment where a success callback arrived after the payment had timed out, ending in needs review, not posted, and a late success flag." width="1280" height="800" loading="lazy" />
+                      <span class="visually-hidden">(opens full size in a new tab)</span>
+                    </a>
+                    <figcaption class="sv-caption">A late success: it is flagged for review, never silently accepted and never lost.</figcaption>
+                  </figure>
+                </li>
+              </ul>
+              <p class="sv-caption shots__note">Screens come from the mock Daraja, which uses made-up data only.</p>
+
+              <dl class="project__facts">
+                <div><dt>Problem</dt><dd>M-Pesa callbacks arrive twice, late or never, so a shop that trusts them credits the wrong order or loses a payment.</dd></div>
+                <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">TypeScript</li><li class="sv-tag sv-tag--code">Cloudflare Workers</li><li class="sv-tag sv-tag--code">D1</li><li class="sv-tag sv-tag--code">Hono</li></ul></dd></div>
+                <div><dt>Design</dt><dd>Retrying a payment with the same key returns the same payment. A success callback is checked against the stored amount and phone and confirmed by a status query before it counts. A callback that arrives after a timeout goes to review. Phone numbers are stored only as a keyed hash and a masked copy, and the journal cannot be edited after posting.</dd></div>
+                <div><dt>Status</dt><dd>142 tests pass, covering eight mock Daraja scenarios including duplicate and late callbacks. Also exercised against Safaricom&#x27;s sandbox: a real prompt reached a phone and the cancelled and no-response results were handled, but no payment has been completed with a PIN. Sandbox only, no production mode. The Duka storefront and back office both run on it.</dd></div>
+              </dl>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://mpesa-gateway.victorwambua004.workers.dev/" target="_blank" rel="noopener">Live inspector<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/mpesa-gateway" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/mpesa-gateway/blob/main/docs/DECISIONS.md" target="_blank" rel="noopener">Design decisions<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+
           </ul>
         </section>
 
@@ -726,7 +762,7 @@
             <p class="eyebrow">Open source</p>
             <h3 class="section__title" id="oss-title">Public builds on GitHub</h3>
             <p class="section__intro">
-              Twenty-one working builds with tests, screenshots and, for most, a written case study.
+              Twenty working builds with tests, screenshots and, for most, a written case study.
               Most of my day-to-day code is private, so these are built in the open. They use made-up
               data, and payments go through a simulated Daraja or Safaricom&#x27;s sandbox, never a live
               till. Each README says what has not been verified.
@@ -800,18 +836,6 @@
                 <div><dt>Status</dt><dd>197 automated tests pass. Demo data only, with no live payments integration.</dd></div>
               </dl>
               <p class="project__links"><a class="sv-link sv-link--arrow" href="https://victor-wambua.github.io/duka-admin/" target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/duka-admin" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/duka-admin/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
-            </li>
-
-            <li class="sv-card project">
-              <p class="sv-card__meta">Open source · Live demo online</p>
-              <h4 class="sv-card__title">M-Pesa Gateway</h4>
-              <p class="sv-card__text">A payments gateway for M-Pesa STK Push that treats callbacks as untrusted: payments are idempotent, a success is only final once Safaricom&#x27;s own status query agrees, and a double-entry journal must always balance. A live inspector shows every request, callback and state change.</p>
-              <dl class="project__facts">
-                <div><dt>Problem</dt><dd>M-Pesa callbacks arrive twice, late or never, so a shop that trusts them credits the wrong order or loses a payment.</dd></div>
-                <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">TypeScript</li><li class="sv-tag sv-tag--code">Cloudflare Workers</li><li class="sv-tag sv-tag--code">D1</li><li class="sv-tag sv-tag--code">Hono</li></ul></dd></div>
-                <div><dt>Status</dt><dd>142 tests pass, covering eight mock Daraja scenarios including duplicate and late callbacks. Also exercised against Safaricom&#x27;s sandbox: a real prompt reached a phone and the cancelled and no-response results were handled, but no payment has been completed with a PIN. Sandbox only, no production mode.</dd></div>
-              </dl>
-              <p class="project__links"><a class="sv-link sv-link--arrow" href="https://mpesa-gateway.victorwambua004.workers.dev/" target="_blank" rel="noopener">Live inspector<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/mpesa-gateway" target="_blank" rel="noopener">Source<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/mpesa-gateway/blob/main/docs/DECISIONS.md" target="_blank" rel="noopener">Design decisions<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
             </li>
 
             <li class="sv-card project">
