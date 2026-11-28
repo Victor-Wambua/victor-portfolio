@@ -492,6 +492,50 @@
           <ul class="stack">
 
             <li class="sv-card project">
+              <p class="sv-card__meta">Independent product · Version 0.8.0, pre-launch</p>
+              <h4 class="sv-card__title">Sir Victor Cafe</h4>
+              <p class="sv-card__text">Software for the cybercafe I am opening in 2027, built instead of buying a licence. Customer PCs stay locked until the attendant starts a session, every payment and M-Pesa code is recorded under the name of whoever took it, and I can see and run the café from my phone, down to restarting a PC or opening its remote desktop.</p>
+
+              <ul class="shots">
+                <li>
+                  <figure>
+                    <a class="sv-media sv-media--16x10" href="assets/images/projects/sir-victor-cafe-live.webp" target="_blank" rel="noopener">
+                      <img src="assets/images/projects/sir-victor-cafe-live.webp" alt="The owner's Live page: today's takings and every PC with its time, money and buttons, on made-up data." width="1440" height="900" loading="lazy" />
+                      <span class="visually-hidden">(opens full size in a new tab)</span>
+                    </a>
+                    <figcaption class="sv-caption">Live: every PC and today's money, from my phone.</figcaption>
+                  </figure>
+                </li>
+                <li>
+                  <figure>
+                    <a class="sv-media sv-media--16x10" href="assets/images/projects/sir-victor-cafe-counter.webp" target="_blank" rel="noopener">
+                      <img src="assets/images/projects/sir-victor-cafe-counter.webp" alt="The attendant's counter app with PC tiles and the selected PC's session controls, on made-up data." width="1440" height="900" loading="lazy" />
+                      <span class="visually-hidden">(opens full size in a new tab)</span>
+                    </a>
+                    <figcaption class="sv-caption">Counter: start, extend and end sessions over the LAN.</figcaption>
+                  </figure>
+                </li>
+                <li>
+                  <figure>
+                    <a class="sv-media sv-media--16x10" href="assets/images/projects/sir-victor-cafe-tools.webp" target="_blank" rel="noopener">
+                      <img src="assets/images/projects/sir-victor-cafe-tools.webp" alt="PC tools: disk, memory, uptime and remote desktop status, with maintenance mode, restart and remote desktop buttons." width="1440" height="900" loading="lazy" />
+                      <span class="visually-hidden">(opens full size in a new tab)</span>
+                    </a>
+                    <figcaption class="sv-caption">Tools: health, maintenance mode and remote desktop.</figcaption>
+                  </figure>
+                </li>
+              </ul>
+
+              <dl class="project__facts">
+                <div><dt>Problem</dt><dd>Café software is licensed per PC every year and assumes the owner is at the counter. I needed PCs that cannot be used without paying, a money record attendants cannot quietly change, and the café in my pocket.</dd></div>
+                <div><dt>Technology</dt><dd><ul class="tag-list"><li class="sv-tag sv-tag--code">C# / .NET 10</li><li class="sv-tag sv-tag--code">WPF</li><li class="sv-tag sv-tag--code">ASP.NET Core</li><li class="sv-tag sv-tag--code">SQLite</li><li class="sv-tag sv-tag--code">Postgres (Neon)</li><li class="sv-tag sv-tag--code">Render</li><li class="sv-tag">MeshCentral</li><li class="sv-tag">GitHub Actions</li></ul></dd></div>
+                <div><dt>Scope</dt><dd>Lock screen and session timer for each PC; a counter app for attendants that keeps working offline; an owner dashboard with reports, alerts, money sent by attendants and live remote control; corrections that are never silent; clean-up of customer files after each session; signed automatic updates with a pilot PC and automatic rollback; remote desktop that is switched off while a customer is on a PC. 203 automated tests, plus attendant, owner and technical guides.</dd></div>
+                <div><dt>Status</dt><dd>Version 0.8.0. The dashboard is deployed; the Windows apps pass their tests and are next tested on the café's own PCs before opening. The demo runs in the browser on made-up data.</dd></div>
+              </dl>
+              <p class="project__links"><a class="sv-link sv-link--arrow" href="demos/sir-victor-cafe.html" target="_blank" rel="noopener">Live demo<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a> <a class="sv-link sv-link--arrow" href="https://github.com/Victor-Wambua/case-studies/blob/main/studies/sir-victor-cafe.md" target="_blank" rel="noopener">Case study<svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+
+            <li class="sv-card project">
               <p class="sv-card__meta">IT &amp; Systems Manager, NRCF · In progress</p>
               <h4 class="sv-card__title">Portal 2.0</h4>
               <p class="sv-card__text">A digital transformation initiative designed to create a more relationship-focused and student-centred experience for sponsors and supporters.</p>
