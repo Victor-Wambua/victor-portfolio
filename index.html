@@ -1466,10 +1466,15 @@
           </div>
 
           <form class="form" data-form novalidate>
-            <p class="form__note">This opens your email app with the message pre-filled. Nothing is sent from this page, and nothing is stored.</p>
+            <p class="form__note" data-form-note>Your message is emailed to me and goes nowhere else. I use your email address only to reply.</p>
 
             <div class="form__summary" data-form-summary tabindex="-1" hidden></div>
             <div class="form__success" data-form-status role="status"></div>
+
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="field-website">Leave this field empty</label>
+              <input id="field-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
 
             <div class="form__fields">
               <div class="field">

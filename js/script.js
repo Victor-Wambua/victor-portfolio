@@ -4,6 +4,10 @@ const SITE_NAME = 'Victor Nthiwa';
 const BASE_TITLE = 'Victor Nthiwa | Salesforce, payments and web consultant';
 const CONTACT_EMAIL = 'victorwambua004@gmail.com';
 
+// Web app URL from apps-script/contact-form (see its README). While this is empty,
+// the form falls back to opening the visitor's email app.
+const FORM_ENDPOINT = '';
+
 const pages = Array.from(document.querySelectorAll('[data-page]'));
 const routes = new Set(pages.map(function (page) { return page.dataset.page; }));
 const navLinks = Array.from(document.querySelectorAll('.site-nav [data-route]'));
@@ -118,13 +122,20 @@ if (initialTarget.anchor) scrollToAnchor(initialTarget.anchor);
 
 
 /* contact form: validate on submit, then on blur; say what to do; clear errors as soon as they are fixed.
-   The site has no backend, so a valid message opens the visitor's email app with the text pre-filled. */
+   A valid message is posted to the Apps Script endpoint, which emails it to the owner. If the endpoint
+   is not set or cannot be reached, the visitor's email app opens with the text pre-filled instead. */
 
 const form = document.querySelector('[data-form]');
 
 if (form) {
   const summary = form.querySelector('[data-form-summary]');
   const status = form.querySelector('[data-form-status]');
+  const note = form.querySelector('[data-form-note]');
+
+  // keep the note truthful until the endpoint is deployed
+  if (note && !FORM_ENDPOINT) {
+    note.textContent = 'This opens your email app with the message pre-filled. Nothing is sent from this page, and nothing is stored.';
+  }
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const rules = {
@@ -235,17 +246,67 @@ if (form) {
     const topic = form.elements.topic.value;
     const message = form.elements.message.value.trim();
 
-    const subject = encodeURIComponent('Enquiry: ' + topic + ' (from ' + name + ')');
-    const body = encodeURIComponent(message + '\n\nTopic: ' + topic + '\n' + name + ' (' + email + ')');
+    function alertHtml(kind, icon, title, html) {
+      return '<div class="sv-alert sv-alert--' + kind + '">' +
+        '<svg class="icon" aria-hidden="true"><use href="#icon-' + icon + '"></use></svg>' +
+        '<div><strong class="sv-alert__title">' + title + '</strong>' + html + '</div></div>';
+    }
 
-    status.innerHTML =
-      '<div class="sv-alert sv-alert--success">' +
-        '<svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>' +
-        '<div><strong class="sv-alert__title">Opening your email app</strong>' +
-        'If nothing opens, write to <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>. Your message has been kept here.</div>' +
-      '</div>';
+    function openMailApp(note) {
+      const subject = encodeURIComponent('Enquiry: ' + topic + ' (from ' + name + ')');
+      const body = encodeURIComponent(message + '\n\nTopic: ' + topic + '\n' + name + ' (' + email + ')');
+      status.innerHTML = alertHtml('success', 'check', 'Opening your email app',
+        note + 'If nothing opens, write to <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>. Your message has been kept here.');
+      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
+    }
 
-    window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
+    if (!FORM_ENDPOINT) {
+      openMailApp('');
+      return;
+    }
+
+    const submitBtn = form.querySelector('[type="submit"]');
+    const idleLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    status.innerHTML = alertHtml('success', 'check', 'Sending your message', '');
+
+    // text/plain keeps this a simple request, so the browser sends no CORS preflight to Apps Script
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        topic: topic,
+        fullname: name,
+        email: email,
+        message: message,
+        website: form.elements.website.value
+      })
+    })
+      .then(function (response) { return response.json(); })
+      .then(function (result) {
+        if (!result.ok) {
+          const text = result.reason === 'limit'
+            ? 'You have sent several messages recently. Please try again later, or write to '
+            : 'Your message was not sent. Please write to ';
+          status.innerHTML = alertHtml('error', 'alert', 'Message not sent',
+            text + '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>. What you typed is still here.');
+          return;
+        }
+        form.reset();
+        attempted = false;
+        fields.forEach(function (field) { setError(field, ''); });
+        status.innerHTML = alertHtml('success', 'check', 'Message sent',
+          'Thank you, ' + name.replace(/[<>&"]/g, '') + '. I will reply to ' + email.replace(/[<>&"]/g, '') + '.');
+      })
+      .catch(function () {
+        status.innerHTML = alertHtml('error', 'alert', 'Message not sent',
+          'The message could not be delivered from this page. Please write to <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>. What you typed is still here.');
+      })
+      .then(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = idleLabel;
+      });
   });
 }
 
