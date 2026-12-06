@@ -1,7 +1,7 @@
 'use strict';
 
-const SITE_NAME = 'Victor Wambua';
-const BASE_TITLE = 'Victor Wambua | Technology, Education & Digital Transformation Leader';
+const SITE_NAME = 'Victor Nthiwa';
+const BASE_TITLE = 'Victor Nthiwa | Technology leader who builds the systems behind the money';
 const CONTACT_EMAIL = 'victorwambua004@gmail.com';
 
 const pages = Array.from(document.querySelectorAll('[data-page]'));
