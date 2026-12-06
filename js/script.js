@@ -1,7 +1,7 @@
 'use strict';
 
 const SITE_NAME = 'Victor Nthiwa';
-const BASE_TITLE = 'Victor Nthiwa | Technology leader who builds the systems behind the money';
+const BASE_TITLE = 'Victor Nthiwa | Salesforce, payments and web consultant';
 const CONTACT_EMAIL = 'victorwambua004@gmail.com';
 
 const pages = Array.from(document.querySelectorAll('[data-page]'));
@@ -60,7 +60,28 @@ if (profile && profileToggle) {
 
 
 
-/* sections: each is a real link (#about, #experience, ...) so they can be shared and the back button works */
+/* sections: each is a real link (#home, #services, ...) so they can be shared and the back button works.
+   Old links from the earlier layout still land in the right place. */
+
+const legacyRoutes = {
+  projects: { route: 'work' },
+  experience: { route: 'about', anchor: 'career-title' },
+  impact: { route: 'about', anchor: 'impact-title' },
+  skills: { route: 'about', anchor: 'skills-title' }
+};
+
+function resolveRoute(name) {
+  if (routes.has(name)) return { route: name };
+  return legacyRoutes[name] || null;
+}
+
+function scrollToAnchor(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.setAttribute('tabindex', '-1');
+  target.scrollIntoView({ block: 'start' });
+  target.focus({ preventScroll: true });
+}
 
 function showPage(name, moveFocus) {
   pages.forEach(function (page) {
@@ -72,7 +93,7 @@ function showPage(name, moveFocus) {
     else link.removeAttribute('aria-current');
   });
 
-  document.title = name === 'about' ? BASE_TITLE : routeLabels[name] + ' | ' + SITE_NAME;
+  document.title = name === 'home' ? BASE_TITLE : routeLabels[name] + ' | ' + SITE_NAME;
 
   window.scrollTo(0, 0);
 
@@ -83,14 +104,16 @@ function showPage(name, moveFocus) {
 }
 
 window.addEventListener('hashchange', function () {
-  const name = window.location.hash.slice(1);
-  if (!routes.has(name)) return;
+  const target = resolveRoute(window.location.hash.slice(1));
+  if (!target) return;
   setMenu(false);
-  showPage(name, true);
+  showPage(target.route, !target.anchor);
+  if (target.anchor) scrollToAnchor(target.anchor);
 });
 
-const initialRoute = window.location.hash.slice(1);
-showPage(routes.has(initialRoute) ? initialRoute : 'about', false);
+const initialTarget = resolveRoute(window.location.hash.slice(1)) || { route: 'home' };
+showPage(initialTarget.route, false);
+if (initialTarget.anchor) scrollToAnchor(initialTarget.anchor);
 
 
 
@@ -110,6 +133,9 @@ if (form) {
     },
     email: function (value) {
       return EMAIL_PATTERN.test(value.trim()) ? '' : 'Enter an email address like name@example.com.';
+    },
+    topic: function (value) {
+      return value ? '' : 'Choose the closest match, or Something else.';
     },
     message: function (value) {
       return value.trim().length >= 20 ? '' : 'Write a message of at least 20 characters so there is enough context.';
@@ -206,10 +232,11 @@ if (form) {
 
     const name = form.elements.fullname.value.trim();
     const email = form.elements.email.value.trim();
+    const topic = form.elements.topic.value;
     const message = form.elements.message.value.trim();
 
-    const subject = encodeURIComponent('Portfolio enquiry from ' + name);
-    const body = encodeURIComponent(message + '\n\n' + name + ' (' + email + ')');
+    const subject = encodeURIComponent('Enquiry: ' + topic + ' (from ' + name + ')');
+    const body = encodeURIComponent(message + '\n\nTopic: ' + topic + '\n' + name + ' (' + email + ')');
 
     status.innerHTML =
       '<div class="sv-alert sv-alert--success">' +
