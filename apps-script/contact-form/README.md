@@ -26,5 +26,7 @@ The URL stays the same. Saving alone does not update the live web app.
 
 - Rejects missing or invalid fields, and a topic not in the list.
 - A hidden field (`website`) catches simple bots; filled in, the request is dropped silently.
+- Rejects submissions made less than 4 seconds after the page loaded (bots post instantly).
+- Rejects messages with more than one link, and any link in the name field.
 - At most 3 messages per email address per hour and 40 per day.
 - If the endpoint cannot be reached, the site shows the email address instead and keeps the visitor's text.

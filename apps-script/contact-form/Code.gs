@@ -13,6 +13,8 @@ var RECIPIENT = 'victorwambua004@gmail.com';
 // Limits (Apps Script's own mail quota is the final backstop).
 var MAX_PER_EMAIL_PER_HOUR = 3;
 var MAX_PER_DAY = 40;
+var MIN_FILL_MS = 4000;      // a person needs a few seconds to fill the form
+var MAX_LINKS_IN_MESSAGE = 1;
 var MAX_LENGTHS = { topic: 80, fullname: 100, email: 200, message: 5000 };
 
 var TOPICS = [
@@ -39,6 +41,10 @@ function doPost(e) {
     // Spam trap: real visitors never see or fill this field. Pretend success.
     if (data.website) return reply_(true);
 
+    // Timing: bots post instantly. The page sends how long it had been open.
+    var elapsed = Number(data.elapsed);
+    if (!isFinite(elapsed) || elapsed < MIN_FILL_MS) return reply_(false, 'fast');
+
     var topic = clean_(data.topic, MAX_LENGTHS.topic);
     var fullname = clean_(data.fullname, MAX_LENGTHS.fullname);
     var email = clean_(data.email, MAX_LENGTHS.email);
@@ -47,6 +53,11 @@ function doPost(e) {
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     if (TOPICS.indexOf(topic) === -1 || !fullname || !emailOk || message.length < 20) {
       return reply_(false, 'invalid');
+    }
+
+    // Links: real enquiries rarely contain any; most spam is made of them.
+    if (countLinks_(fullname) > 0 || countLinks_(message) > MAX_LINKS_IN_MESSAGE) {
+      return reply_(false, 'links');
     }
 
     if (overLimit_(email)) return reply_(false, 'limit');
@@ -75,6 +86,11 @@ function doGet() {
 
 function clean_(value, max) {
   return String(value || '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
+}
+
+function countLinks_(text) {
+  var matches = String(text).match(/(https?:\/\/|www\.)\S+/gi);
+  return matches ? matches.length : 0;
 }
 
 // Counts only; no message text is kept. Counters expire on their own.

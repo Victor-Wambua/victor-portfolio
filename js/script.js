@@ -280,17 +280,21 @@ if (form) {
         fullname: name,
         email: email,
         message: message,
-        website: form.elements.website.value
+        website: form.elements.website.value,
+        elapsed: Math.round(performance.now())
       })
     })
       .then(function (response) { return response.json(); })
       .then(function (result) {
         if (!result.ok) {
-          const text = result.reason === 'limit'
-            ? 'You have sent several messages recently. Please try again later, or write to '
-            : 'Your message was not sent. Please write to ';
+          const reasons = {
+            limit: 'You have sent several messages recently. Please try again later, or write to ',
+            fast: 'That was very quick. Please wait a few seconds and send it again, or write to ',
+            links: 'Please remove the extra links from your message (one is fine), or write to '
+          };
           status.innerHTML = alertHtml('error', 'alert', 'Message not sent',
-            text + '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>. What you typed is still here.');
+            (reasons[result.reason] || 'Your message was not sent. Please write to ') +
+            '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>. What you typed is still here.');
           return;
         }
         form.reset();
