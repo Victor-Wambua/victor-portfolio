@@ -1032,6 +1032,33 @@ button { cursor: pointer; }
   line-height: 1.45;
 }
 
+/* how I work: numbered steps */
+.steps { counter-reset: step; }
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  gap: var(--space-1) var(--space-5);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.steps li:last-child { border-bottom: 1px solid var(--border-subtle); }
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--text-accent);
+  font-size: var(--text-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps h4 { font-size: var(--text-h4); }
+
+.steps p { margin-top: var(--space-1); color: var(--text-secondary); font-size: 1rem; }
+
+.steps + .cta-row { margin-top: var(--space-6); }
+
 /* skills */
 .skill-card .sv-card__title { margin-top: 0; margin-bottom: var(--space-4); }
 
@@ -1206,6 +1233,8 @@ textarea.control { min-height: 9rem; resize: vertical; }
 
   .ledger li { grid-template-columns: 8rem minmax(0, 1fr); }
 
+  .steps li { grid-template-columns: 3rem minmax(0, 1fr); }
+
   .profile { padding: var(--space-6); }
 
   .profile__top { grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--space-5); }
@@ -1235,7 +1264,7 @@ textarea.control { min-height: 9rem; resize: vertical; }
     border: 0;
   }
 
-  .site-nav ul { display: flex; gap: var(--space-5); }
+  .site-nav ul { display: flex; gap: var(--space-4); }
 
   .site-nav a {
     min-height: 0;
@@ -1257,6 +1286,8 @@ textarea.control { min-height: 9rem; resize: vertical; }
 }
 
 @media (min-width: 1024px) {
+
+  .site-nav ul { gap: var(--space-5); }
 
   .layout {
     grid-template-columns: 20rem minmax(0, 1fr);
