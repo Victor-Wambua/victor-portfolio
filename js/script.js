@@ -6,7 +6,7 @@ const CONTACT_EMAIL = 'victorwambua004@gmail.com';
 
 // Web app URL from apps-script/contact-form (see its README). While this is empty,
 // the form falls back to opening the visitor's email app.
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwZnBygFFC7xSFwwClb_jfUiANxvWh7pvIp_lqLIt_1iWh7MGqo_FxOUI6-eIdnJD6SaQ/exec';
 
 const pages = Array.from(document.querySelectorAll('[data-page]'));
 const routes = new Set(pages.map(function (page) { return page.dataset.page; }));
